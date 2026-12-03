@@ -1,5 +1,20 @@
 require 'test_helper'
 
+# Capybara 3.40.0 clears storage for the '*' origin between tests, which Chrome 158 rejects. This is the fallback
+# from teamcapybara/capybara@0a1a87b; delete it once a release includes that.
+module ClearBrowserDataOnNewChrome
+  def reset!
+    execute_script('localStorage.clear(); sessionStorage.clear()') if @browser && current_url.start_with?('http')
+    super
+  rescue Selenium::WebDriver::Error::InvalidArgumentError => e
+    raise unless e.message.include?('* is not a valid URL')
+
+    # The page is already on about:blank by now; only the cookies are left to clear.
+    execute_cdp('Network.clearBrowserCookies')
+  end
+end
+Capybara::Selenium::Driver::ChromeDriver.prepend(ClearBrowserDataOnNewChrome)
+
 # Real Chrome, for what only a browser can show (video actually playing). Locally the browser runs in the
 # compose `chrome` service (SELENIUM_REMOTE_URL); in CI it's the runner's own headless Chrome.
 class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
