@@ -31,7 +31,7 @@ Everything runs in Docker; you only need Docker with Compose v2 on the host.
 |---|---|
 | Ruby | 4.0.10 |
 | Rails | 8.1 |
-| PostgreSQL | 18 |
+| PostgreSQL | 19 |
 | Redis | 8 |
 | Sidekiq | 8 |
 | Node | not used (importmap, vendored Bootstrap) |
