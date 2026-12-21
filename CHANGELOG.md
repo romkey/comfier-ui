@@ -5,6 +5,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Upgrade notes
+- **PostgreSQL 19**: the bundled Postgres can't read version 18 data, so existing production deployments need a dump
+  and restore. See `docs/POSTGRES_UPGRADE.md` before pulling the new compose file.
+
 ### Security
 - Ruby 4.0.10, fixing CVE-2026-132825, plus addressable 2.10.0 and brakeman 8.1.1.
 - Rails 8.1.4.1 (security release), plus updates to every other gem, including crass 1.0.8, and Ruby 4.0.9.
