@@ -24,7 +24,7 @@ gem 'sidekiq-cron', '~> 2.3'
 
 # SSO via Authentik (OpenID Connect)
 gem 'omniauth', '~> 2.1'
-gem 'omniauth_openid_connect', '~> 0.8'
+gem 'omniauth_openid_connect', '~> 0.9'
 gem 'omniauth-rails_csrf_protection', '~> 2.0'
 
 gem 'pagy', '~> 43.8'
